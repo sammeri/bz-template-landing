@@ -1,0 +1,489 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Bidzaar — vol.3 Split Strip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --pink:#ff0067; --blue:#1f5bff;
+  --bg:#0c0c10; --surface:#16161d; --surface2:#1d1d27;
+  --text:#fff; --text2:#b8b8c4; --line:rgba(255,255,255,.08);
+}
+body.light {
+  --bg:#f7f7f7; --surface:#fff; --surface2:#ededed;
+  --text:#111; --text2:#5a5a66; --line:rgba(0,0,0,.07);
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Manrope',sans-serif; overflow-x:hidden; transition:background .3s,color .3s; }
+h1,h2,h3,h4 { font-family:'Unbounded',sans-serif; }
+a { text-decoration:none; color:inherit; }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; height:68px; padding:0 40px; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  background:color-mix(in srgb,var(--bg) 82%,transparent); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.logo { font-family:'Unbounded'; font-weight:700; font-size:18px; }
+.logo span { color:var(--pink); }
+.nav-links { display:flex; gap:28px; font-size:14px; color:var(--text2); }
+.nav-links a:hover { color:var(--text); }
+.cta-pill { background:var(--pink); color:#fff; padding:10px 22px; border-radius:100px; font-family:'Unbounded'; font-size:12px; font-weight:600; transition:transform .2s; }
+.cta-pill:hover { transform:translateY(-2px); }
+
+/* HERO ─ vertical split strips */
+#hero { padding-top:68px; position:relative; }
+.strips { display:grid; grid-template-columns:1fr 1.3fr 1fr; min-height:calc(100vh - 68px); position:relative; }
+.strip { padding:60px 40px; position:relative; overflow:hidden; transition:flex .4s; }
+.strip.left { background:linear-gradient(180deg,var(--blue) 0%,#0d2d8c 100%); color:#fff; clip-path:polygon(0 0,100% 0,calc(100% - 80px) 100%,0 100%); padding-right:120px; }
+.strip.center { background:var(--bg); padding:80px 60px; display:flex; flex-direction:column; justify-content:center; }
+.strip.right { background:linear-gradient(180deg,var(--pink) 0%,#8b0040 100%); color:#fff; clip-path:polygon(80px 0,100% 0,100% 100%,0 100%); margin-left:-80px; padding-left:120px; }
+
+.strip-grain { position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px); background-size:7px 7px; opacity:.4; pointer-events:none; }
+.strip-eyebrow { font-family:'Unbounded'; font-size:11px; letter-spacing:2.5px; opacity:.85; margin-bottom:24px; }
+.strip-title { font-family:'Unbounded'; font-size:clamp(28px,3.5vw,50px); font-weight:900; line-height:1; letter-spacing:-1.5px; margin-bottom:16px; }
+.strip-desc { font-size:15px; line-height:1.55; opacity:.92; margin-bottom:28px; max-width:300px; }
+.strip-cta { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.16); color:#fff; padding:12px 22px; border-radius:100px; font-family:'Unbounded'; font-size:12px; font-weight:600; backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.2); }
+.strip-cta:hover { background:rgba(255,255,255,.28); }
+.strip-num { font-family:'Unbounded'; font-size:80px; font-weight:900; opacity:.18; line-height:1; position:absolute; right:40px; bottom:30px; }
+
+.center-eyebrow { display:inline-flex; align-items:center; gap:8px; background:rgba(255,0,103,.12); border:1px solid rgba(255,0,103,.3); color:var(--pink); font-size:11px; font-weight:700; letter-spacing:1.5px; padding:6px 14px; border-radius:100px; margin-bottom:28px; text-transform:uppercase; align-self:flex-start; }
+.center-eyebrow::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--pink); animation:pulse 1.6s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.7);} }
+.center-title { font-family:'Unbounded'; font-size:clamp(40px,5.4vw,80px); font-weight:900; line-height:.97; letter-spacing:-3px; margin-bottom:24px; text-wrap:balance; }
+.center-title .pink { color:var(--pink); }
+.center-title .blue { color:var(--blue); }
+.center-desc { font-size:17px; color:var(--text2); line-height:1.5; max-width:440px; margin-bottom:36px; }
+.center-stats { display:flex; gap:44px; padding-top:32px; border-top:1px solid var(--line); }
+.center-stats .v { font-family:'Unbounded'; font-size:24px; font-weight:900; }
+.center-stats .l { font-size:11px; color:var(--text2); margin-top:4px; text-transform:uppercase; letter-spacing:.5px; }
+
+/* MARQUEE */
+.marquee { padding:36px 0; overflow:hidden; border-block:1px solid var(--line); background:var(--surface); }
+.marquee-track { display:flex; gap:60px; animation:scroll 30s linear infinite; width:max-content; }
+@keyframes scroll { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.marquee span { font-family:'Unbounded'; font-size:18px; font-weight:700; color:var(--text2); white-space:nowrap; opacity:.65; }
+body.light .marquee span { color:#666; }
+
+/* SECTION */
+.section { max-width:1320px; margin:96px auto; padding:0 40px; }
+.section-eyebrow { display:inline-block; font-family:'Unbounded'; font-size:10px; letter-spacing:2px; color:var(--pink); margin-bottom:14px; font-weight:700; }
+.section-title { font-size:clamp(28px,3.4vw,52px); font-weight:700; line-height:1.05; letter-spacing:-1.4px; }
+
+/* FLOW — how it works (horizontal steps) */
+.flow { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:48px; position:relative; }
+.flow::before { content:""; position:absolute; top:36px; left:5%; right:5%; height:1px; background:linear-gradient(90deg,transparent 0%,var(--pink) 30%,var(--blue) 70%,transparent 100%); }
+.flow-step { padding:0 20px; position:relative; }
+.flow-num { width:72px; height:72px; border-radius:50%; background:var(--surface); border:2px solid var(--pink); display:flex; align-items:center; justify-content:center; font-family:'Unbounded'; font-size:24px; font-weight:900; color:var(--pink); margin:0 auto 24px; position:relative; z-index:1; transition:transform .3s, background .3s; }
+.flow-step:hover .flow-num { transform:scale(1.08); background:var(--pink); color:#fff; }
+.flow-step:nth-child(2) .flow-num { border-color:var(--blue); color:var(--blue); }
+.flow-step:nth-child(2):hover .flow-num { background:var(--blue); color:#fff; }
+.flow-step:nth-child(3) .flow-num { border-color:#9b59b6; color:#9b59b6; }
+.flow-step:nth-child(3):hover .flow-num { background:#9b59b6; color:#fff; }
+.flow-step:nth-child(4) .flow-num { border-color:#00c864; color:#00c864; }
+.flow-step:nth-child(4):hover .flow-num { background:#00c864; color:#fff; }
+.flow-title { font-family:'Unbounded'; font-size:15px; font-weight:700; text-align:center; margin-bottom:8px; }
+.flow-desc { font-size:13px; color:var(--text2); line-height:1.55; text-align:center; }
+
+/* SERVICES — alternating large rows */
+.svc-rows { display:flex; flex-direction:column; gap:14px; margin-top:48px; }
+.svc-row { background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:36px 40px;
+  display:grid; grid-template-columns:80px 1fr 200px 60px; gap:32px; align-items:center;
+  transition:background .3s, transform .3s; cursor:pointer; }
+.svc-row:hover { background:var(--surface2); transform:translateX(8px); }
+.svc-row .num { font-family:'Unbounded'; font-size:42px; font-weight:900; color:var(--pink); line-height:1; }
+.svc-row.b .num { color:var(--blue); }
+.svc-row h3 { font-family:'Unbounded'; font-size:22px; font-weight:700; margin-bottom:8px; letter-spacing:-.5px; }
+.svc-row p { font-size:14px; color:var(--text2); line-height:1.5; max-width:540px; }
+.svc-row .tag { font-size:11px; padding:5px 12px; border-radius:100px; background:rgba(255,0,103,.12); color:var(--pink); font-weight:700; text-transform:uppercase; letter-spacing:1px; text-align:center; }
+.svc-row.b .tag { background:rgba(31,91,255,.12); color:var(--blue); }
+.svc-row .arrow { width:48px; height:48px; border-radius:50%; background:var(--surface2); display:flex; align-items:center; justify-content:center; font-size:18px; transition:background .2s; }
+.svc-row:hover .arrow { background:var(--pink); color:#fff; }
+.svc-row.b:hover .arrow { background:var(--blue); }
+
+/* TENDERS */
+.t-list { display:flex; flex-direction:column; gap:10px; margin-top:36px; }
+.t-row { display:grid; grid-template-columns:90px 1fr 110px 110px 130px 100px; gap:18px; align-items:center; padding:14px 22px; background:var(--surface); border:1px solid var(--line); border-radius:14px; transition:border-color .2s, transform .2s; cursor:pointer; }
+.t-row:hover { border-color:var(--pink); transform:translateX(4px); }
+.t-id { font-family:'Unbounded'; font-size:11px; color:var(--text2); }
+.t-co { font-weight:600; font-size:14px; }
+.t-cat { font-size:10px; padding:4px 10px; border-radius:100px; text-align:center; }
+.t-budget { font-family:'Unbounded'; font-weight:700; color:var(--pink); font-size:13px; text-align:right; }
+.t-deadline { font-size:12px; color:var(--text2); text-align:center; }
+.t-hot { padding:3px 9px; border-radius:100px; font-size:10px; font-weight:700; text-align:center; }
+.tab-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:24px; }
+.tab-row button { padding:7px 16px; border-radius:100px; font-size:12px; cursor:pointer; border:1px solid var(--line); color:var(--text2); background:transparent; font-family:'Manrope'; transition:all .2s; }
+.tab-row button.active { background:var(--pink); color:#fff; border-color:var(--pink); }
+
+/* MAP — coverage */
+.map-block { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; margin-top:48px; }
+.map-vis { aspect-ratio:1.3/1; background:var(--surface); border-radius:28px; padding:32px; position:relative; overflow:hidden; }
+.map-vis svg { width:100%; height:100%; }
+.map-dot { fill:var(--pink); animation:dotPulse 2s infinite; }
+@keyframes dotPulse { 0%,100% { opacity:.6; r:4; } 50% { opacity:1; r:7; } }
+.map-stats { display:grid; gap:14px; }
+.map-stat { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:22px; display:flex; align-items:center; gap:18px; }
+.map-stat .v { font-family:'Unbounded'; font-size:30px; font-weight:900; color:var(--pink); flex-shrink:0; min-width:120px; }
+.map-stat:nth-child(2) .v { color:var(--blue); }
+.map-stat:nth-child(3) .v { color:#00c864; }
+.map-stat .l { font-size:14px; color:var(--text2); }
+
+/* AI CARDS */
+.ai-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:48px; }
+.ai-c { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:28px; transition:border-color .3s, transform .3s; cursor:pointer; }
+.ai-c:hover { border-color:var(--blue); transform:translateY(-6px); }
+.ai-c .ic { width:48px; height:48px; border-radius:14px; background:rgba(31,91,255,.14); color:var(--blue); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:18px; }
+.ai-c h4 { font-size:15px; font-weight:700; margin-bottom:10px; letter-spacing:-.3px; }
+.ai-c p { font-size:13px; color:var(--text2); line-height:1.55; }
+.ai-c .tag { display:inline-block; margin-top:14px; font-size:10px; padding:3px 9px; border-radius:100px; background:rgba(255,0,103,.14); color:var(--pink); font-weight:700; }
+
+/* CALC */
+.calc-card { background:var(--surface); border-radius:32px; padding:48px; display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:48px; }
+.calc-form { display:flex; flex-direction:column; gap:32px; }
+.calc-field label { display:block; font-size:11px; font-weight:600; color:var(--text2); margin-bottom:10px; text-transform:uppercase; letter-spacing:1px; }
+.calc-slider { width:100%; -webkit-appearance:none; height:4px; border-radius:2px; background:var(--surface2); outline:none; cursor:pointer; }
+.calc-slider::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--pink); cursor:pointer; box-shadow:0 0 14px rgba(255,0,103,.4); }
+.calc-val { font-family:'Unbounded'; font-size:22px; font-weight:700; margin-top:8px; }
+.calc-result { background:linear-gradient(135deg,rgba(255,0,103,.1),rgba(31,91,255,.1)); border-radius:24px; padding:32px; }
+.calc-r-num { font-family:'Unbounded'; font-size:48px; font-weight:900; color:var(--pink); margin:8px 0 24px; line-height:1; }
+.calc-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; }
+.calc-row:last-child { border-bottom:none; }
+.calc-row span:last-child { font-weight:700; }
+
+/* CASES */
+.case-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:48px; }
+.case { background:var(--surface); border-radius:24px; overflow:hidden; cursor:pointer; transition:transform .3s; border:1px solid var(--line); }
+.case:hover { transform:translateY(-6px); }
+.case-img { aspect-ratio:1.4/1; display:flex; align-items:center; justify-content:center; font-family:'Unbounded'; font-weight:900; font-size:28px; color:#fff; letter-spacing:-1px; }
+.case-img.c1 { background:linear-gradient(135deg,#ff0067,#1f5bff); }
+.case-img.c2 { background:linear-gradient(135deg,#111,#1f5bff); }
+.case-img.c3 { background:linear-gradient(135deg,#ff0067,#c0004e); }
+.case-img.c4 { background:linear-gradient(135deg,#1f5bff,#9b59b6); }
+.case-body { padding:22px; }
+.case-metric { font-family:'Unbounded'; font-size:30px; font-weight:900; color:var(--pink); }
+.case-text { font-size:13px; line-height:1.5; margin:8px 0; }
+.case-co { font-size:12px; color:var(--text2); }
+
+/* CTA */
+.cta-card { max-width:1320px; margin:96px auto; border-radius:36px; padding:80px 60px; background:linear-gradient(120deg,#ff0067 0%,#c0004e 50%,#1f5bff 110%); position:relative; overflow:hidden; text-align:center; color:#fff; }
+.cta-card::before { content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px); background-size:8px 8px; opacity:.5; }
+.cta-card h2 { position:relative; font-size:clamp(36px,5vw,68px); font-weight:900; letter-spacing:-2px; margin-bottom:20px; }
+.cta-card p { position:relative; font-size:18px; opacity:.9; margin-bottom:36px; }
+.cta-btns { position:relative; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.btn-w { background:#fff; color:var(--pink); padding:16px 36px; border-radius:100px; font-family:'Unbounded'; font-size:13px; font-weight:700; transition:transform .2s; }
+.btn-w:hover { transform:translateY(-2px); }
+.btn-out { background:transparent; color:#fff; padding:14px 32px; border-radius:100px; border:2px solid rgba(255,255,255,.5); font-family:'Unbounded'; font-size:13px; font-weight:600; }
+
+/* FOOTER */
+footer { background:#0a0a0d; padding:60px 40px 32px; color:#fff; }
+body.light footer { background:#1a1a1a; }
+.f-grid { max-width:1320px; margin:0 auto 40px; display:grid; grid-template-columns:1.6fr repeat(4,1fr); gap:40px; }
+.f-col h4 { font-family:'Unbounded'; font-size:11px; letter-spacing:1px; color:#888; margin-bottom:14px; text-transform:uppercase; }
+.f-col a { display:block; font-size:13px; color:#bbb; margin-bottom:9px; transition:color .2s; }
+.f-col a:hover { color:#fff; }
+.f-bot { max-width:1320px; margin:0 auto; padding-top:24px; border-top:1px solid rgba(255,255,255,.1); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:#888; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .7s, transform .7s; }
+.reveal.visible { opacity:1; transform:none; }
+.delay-1{transition-delay:.08s;}.delay-2{transition-delay:.16s;}.delay-3{transition-delay:.24s;}
+
+#tweaks-mount { position:fixed; bottom:0; right:0; z-index:9999; }
+</style>
+</head>
+<body class="dark">
+
+<nav>
+  <div class="logo">bid<span>z</span>aar</div>
+  <div class="nav-links">
+    <a>Закупки ▾</a><a>Продажи ▾</a><a>Экосистема ▾</a><a>Кейсы</a><a>Мероприятия</a>
+  </div>
+  <a href="#" class="cta-pill">Начать работу →</a>
+</nav>
+
+<!-- HERO STRIPS -->
+<section id="hero">
+  <div class="strips">
+    <div class="strip left">
+      <div class="strip-grain"></div>
+      <div class="strip-eyebrow">ДЛЯ ЗАКАЗЧИКОВ</div>
+      <div class="strip-title">закупайте<br>умнее</div>
+      <p class="strip-desc">Тендеры, SRM, AI-аналитика, риск-скоринг — в одном окне</p>
+      <a href="#" class="strip-cta">начать как заказчик →</a>
+      <div class="strip-num">946</div>
+    </div>
+    <div class="strip center">
+      <div class="center-eyebrow">электронная площадка нового типа</div>
+      <h1 class="center-title">тендеры —<br><span class="pink">по новым</span><br><span class="blue">правилам</span></h1>
+      <p class="center-desc">Бидзаар объединяет 946 заказчиков и 188 669 поставщиков на одной площадке. Без ЭЦП. Без оплаты. С AI.</p>
+      <div class="center-stats">
+        <div><div class="v">946</div><div class="l">заказчиков</div></div>
+        <div><div class="v">188 669</div><div class="l">поставщиков</div></div>
+        <div><div class="v">1.089 трлн ₽</div><div class="l">оборот</div></div>
+      </div>
+    </div>
+    <div class="strip right">
+      <div class="strip-grain"></div>
+      <div class="strip-eyebrow">ДЛЯ ПОСТАВЩИКОВ</div>
+      <div class="strip-title">продавайте<br>больше</div>
+      <p class="strip-desc">Все тендеры из всех ЭТП в одном агрегаторе — бесплатно</p>
+      <a href="#" class="strip-cta">найти тендеры →</a>
+      <div class="strip-num">188K</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>РУСАГРО</span><span>OZON</span><span>Детский Мир</span><span>БАЛТИКА</span><span>SUNLIGHT</span><span>МЕГАПОЛИС</span><span>MARVEL</span><span>SEGEZHA</span><span>РЕННА</span><span>Generium</span><span>INVITRO</span><span>СОГЛАСИЕ</span><span>МАРИЯ</span><span>KARI</span><span>585·ЗОЛОТО</span><span>JUTEKS</span><span>FANAGORIA</span>
+    <span>РУСАГРО</span><span>OZON</span><span>Детский Мир</span><span>БАЛТИКА</span><span>SUNLIGHT</span><span>МЕГАПОЛИС</span><span>MARVEL</span><span>SEGEZHA</span><span>РЕННА</span><span>Generium</span><span>INVITRO</span><span>СОГЛАСИЕ</span><span>МАРИЯ</span><span>KARI</span><span>585·ЗОЛОТО</span><span>JUTEKS</span><span>FANAGORIA</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="reveal" style="text-align:center;margin-bottom:24px;">
+    <div class="section-eyebrow">КАК ЭТО РАБОТАЕТ</div>
+    <h2 class="section-title">от регистрации<br>до сделки — 4 шага</h2>
+  </div>
+  <div class="flow">
+    <div class="flow-step reveal"><div class="flow-num">1</div><div class="flow-title">Регистрация</div><div class="flow-desc">5 минут — без ЭЦП и документов</div></div>
+    <div class="flow-step reveal delay-1"><div class="flow-num">2</div><div class="flow-title">Тендер или поиск</div><div class="flow-desc">Создавайте закупки или ищите подходящие</div></div>
+    <div class="flow-step reveal delay-2"><div class="flow-num">3</div><div class="flow-title">AI-подбор</div><div class="flow-desc">Алгоритмы помогают выбрать лучшее</div></div>
+    <div class="flow-step reveal delay-3"><div class="flow-num">4</div><div class="flow-title">Сделка</div><div class="flow-desc">Контракт, документооборот, оплата</div></div>
+  </div>
+</section>
+
+<!-- SERVICES rows -->
+<section class="section">
+  <div class="reveal" style="text-align:center;margin-bottom:24px;">
+    <div class="section-eyebrow">ЭКОСИСТЕМА</div>
+    <h2 class="section-title">6 продуктов<br>в одной экосистеме</h2>
+  </div>
+  <div class="svc-rows">
+    <div class="svc-row reveal"><div class="num">01</div><div><h3>Тендерная площадка</h3><p>Электронные торги, оценка поставщиков, протоколы сделок — в едином интерфейсе.</p></div><div class="tag">ХИТ</div><div class="arrow">→</div></div>
+    <div class="svc-row b reveal delay-1"><div class="num">02</div><div><h3>SRM-система</h3><p>Российская SRM с автоматизацией закупочного цикла и интеграцией в 1С.</p></div><div class="tag">ENTERPRISE</div><div class="arrow">→</div></div>
+    <div class="svc-row reveal delay-2"><div class="num">03</div><div><h3>Тендерный агрегатор</h3><p>Все закупки с Госзакупки, ЕИС и коммерческих ЭТП — в одном окне, бесплатно.</p></div><div class="tag">FREE</div><div class="arrow">→</div></div>
+    <div class="svc-row b reveal delay-3"><div class="num">04</div><div><h3>Сертификация поставщиков</h3><p>Бейдж квалифицированного поставщика — приоритет в выборках и доверие заказчиков.</p></div><div class="tag">PRO</div><div class="arrow">→</div></div>
+    <div class="svc-row reveal"><div class="num">05</div><div><h3>Кредитование</h3><p>Финансирование под тендерные контракты — быстро и без залога активов.</p></div><div class="tag">FINTECH</div><div class="arrow">→</div></div>
+    <div class="svc-row b reveal delay-1"><div class="num">06</div><div><h3>API & Connector</h3><p>Готовые коннекторы для ERP/WMS и открытое API для интеграции в любую систему.</p></div><div class="tag">API</div><div class="arrow">→</div></div>
+  </div>
+</section>
+
+<!-- LIVE TENDERS -->
+<section class="section">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;" class="reveal">
+    <div>
+      <div class="section-eyebrow">ЖИВАЯ ЛЕНТА</div>
+      <h2 class="section-title">открытые тендеры<br>прямо сейчас</h2>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;color:#00c864;font-size:12px;font-weight:600;"><span style="width:8px;height:8px;border-radius:50%;background:#00c864;animation:pulse 1.6s infinite;"></span>обновлено только что</div>
+  </div>
+  <div class="tab-row reveal">
+    <button class="active">Все</button><button>IT</button><button>Логистика</button><button>Оборудование</button><button>Стройка</button><button>Фарма</button>
+  </div>
+  <div class="t-list">
+    <div class="t-row reveal"><span class="t-id">#BZ-29841</span><span class="t-co">X5 Retail Group</span><span class="t-cat" style="background:rgba(31,91,255,.15);color:var(--blue);">IT</span><span class="t-deadline">до 5 мая</span><span class="t-budget">₽4.2 млн</span><span class="t-hot" style="background:rgba(255,0,103,.14);color:var(--pink);">🔥 2 дня</span></div>
+    <div class="t-row reveal delay-1"><span class="t-id">#BZ-29835</span><span class="t-co">Магнит</span><span class="t-cat" style="background:rgba(155,89,182,.15);color:#9b59b6;">Логистика</span><span class="t-deadline">до 8 мая</span><span class="t-budget">₽18.7 млн</span><span class="t-hot" style="background:rgba(255,255,255,.05);color:var(--text2);">5 дн.</span></div>
+    <div class="t-row reveal delay-2"><span class="t-id">#BZ-29820</span><span class="t-co">ВкусВилл</span><span class="t-cat" style="background:rgba(0,200,100,.15);color:#00c864;">Оборудование</span><span class="t-deadline">до 6 мая</span><span class="t-budget">₽8.5 млн</span><span class="t-hot" style="background:rgba(255,0,103,.14);color:var(--pink);">🔥 3 дня</span></div>
+    <div class="t-row reveal delay-3"><span class="t-id">#BZ-29815</span><span class="t-co">Ригла</span><span class="t-cat" style="background:rgba(255,0,103,.15);color:var(--pink);">Фарма</span><span class="t-deadline">до 4 мая</span><span class="t-budget">₽6.3 млн</span><span class="t-hot" style="background:rgba(255,0,103,.14);color:var(--pink);">🔥 1 день</span></div>
+    <div class="t-row reveal"><span class="t-id">#BZ-29810</span><span class="t-co">М.Видео</span><span class="t-cat" style="background:rgba(31,91,255,.15);color:var(--blue);">IT</span><span class="t-deadline">до 15 мая</span><span class="t-budget">₽32 млн</span><span class="t-hot" style="background:rgba(255,255,255,.05);color:var(--text2);">12 дн.</span></div>
+    <div class="t-row reveal delay-1"><span class="t-id">#BZ-29800</span><span class="t-co">Эталон Групп</span><span class="t-cat" style="background:rgba(245,166,35,.15);color:#f5a623;">Стройка</span><span class="t-deadline">до 11 мая</span><span class="t-budget">₽220 млн</span><span class="t-hot" style="background:rgba(255,255,255,.05);color:var(--text2);">8 дн.</span></div>
+  </div>
+  <div style="text-align:center;margin-top:28px;" class="reveal">
+    <a href="#" style="display:inline-block;padding:14px 36px;border-radius:100px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--text);">смотреть все тендеры →</a>
+  </div>
+</section>
+
+<!-- COVERAGE MAP -->
+<section class="section">
+  <div class="reveal" style="text-align:center;margin-bottom:0;">
+    <div class="section-eyebrow">ПОКРЫТИЕ</div>
+    <h2 class="section-title">вся россия<br>в одной площадке</h2>
+  </div>
+  <div class="map-block">
+    <div class="map-vis reveal">
+      <svg viewBox="0 0 600 400">
+        <path d="M50,200 Q100,100 200,140 Q280,80 360,120 Q450,80 530,180 Q580,250 540,320 Q450,360 320,340 Q200,360 90,310 Q40,260 50,200 Z" fill="rgba(31,91,255,.08)" stroke="rgba(31,91,255,.3)" stroke-width="1"/>
+        <circle cx="180" cy="200" r="6" class="map-dot"/>
+        <circle cx="240" cy="170" r="6" class="map-dot" style="animation-delay:.3s"/>
+        <circle cx="320" cy="190" r="6" class="map-dot" style="animation-delay:.6s"/>
+        <circle cx="280" cy="230" r="6" class="map-dot" style="animation-delay:.9s"/>
+        <circle cx="380" cy="220" r="6" class="map-dot" style="animation-delay:.4s"/>
+        <circle cx="450" cy="260" r="6" class="map-dot" style="animation-delay:.7s"/>
+        <circle cx="200" cy="260" r="6" class="map-dot" style="animation-delay:1s"/>
+        <circle cx="350" cy="280" r="6" class="map-dot" style="animation-delay:.2s"/>
+        <circle cx="120" cy="220" r="6" class="map-dot" style="animation-delay:.5s"/>
+        <circle cx="500" cy="200" r="6" class="map-dot" style="animation-delay:.8s"/>
+        <text x="180" y="190" font-size="9" fill="var(--text2)" font-family="Unbounded">МСК</text>
+        <text x="100" y="210" font-size="9" fill="var(--text2)" font-family="Unbounded">СПБ</text>
+        <text x="500" y="190" font-size="9" fill="var(--text2)" font-family="Unbounded">НСК</text>
+      </svg>
+    </div>
+    <div class="map-stats reveal delay-1">
+      <div class="map-stat"><div class="v">85</div><div class="l">регионов России охвачено платформой</div></div>
+      <div class="map-stat"><div class="v">450+</div><div class="l">городов с активными поставщиками</div></div>
+      <div class="map-stat"><div class="v">24/7</div><div class="l">тендеры открываются круглосуточно</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI -->
+<section class="section">
+  <div class="reveal" style="text-align:center;margin-bottom:24px;">
+    <div class="section-eyebrow" style="color:var(--blue);">BIDZAAR AI</div>
+    <h2 class="section-title">искусственный интеллект<br>в каждом этапе закупки</h2>
+  </div>
+  <div class="ai-grid">
+    <div class="ai-c reveal"><div class="ic">🎯</div><h4>Умный подбор</h4><p>AI находит лучших поставщиков из 188K+ под ваше ТЗ</p><span class="tag">BETA</span></div>
+    <div class="ai-c reveal delay-1"><div class="ic">📊</div><h4>Прогноз цены</h4><p>Модель предсказывает рыночную цену по истории платформы</p><span class="tag">ACTIVE</span></div>
+    <div class="ai-c reveal delay-2"><div class="ic">⚠️</div><h4>Риск-скоринг</h4><p>Авто-проверка финансов, судов и тендерной истории</p><span class="tag">ACTIVE</span></div>
+    <div class="ai-c reveal delay-3"><div class="ic">✍️</div><h4>Генерация ТЗ</h4><p>Готовое техническое задание из описания на русском</p><span class="tag">NEW</span></div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="section">
+  <div class="reveal" style="text-align:center;margin-bottom:0;">
+    <div class="section-eyebrow">КАЛЬКУЛЯТОР</div>
+    <h2 class="section-title">сколько вы<br><span style="color:var(--pink);">сэкономите?</span></h2>
+  </div>
+  <div class="calc-card reveal">
+    <div class="calc-form">
+      <div class="calc-field">
+        <label>Годовой объём закупок</label>
+        <input type="range" class="calc-slider" id="vol" min="10" max="5000" value="500">
+        <div class="calc-val"><span id="vol-d">500</span> млн ₽</div>
+      </div>
+      <div class="calc-field">
+        <label>Текущих поставщиков</label>
+        <input type="range" class="calc-slider" id="sup" min="5" max="500" value="50">
+        <div class="calc-val"><span id="sup-d">50</span></div>
+      </div>
+    </div>
+    <div class="calc-result">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text2);">прогноз экономии в год</div>
+      <div class="calc-r-num" id="total">90 млн ₽</div>
+      <div class="calc-row"><span>Снижение цены на торгах</span><span id="r1">36 млн ₽</span></div>
+      <div class="calc-row"><span>Экономия времени команды</span><span id="r2">9 млн ₽</span></div>
+      <div class="calc-row"><span>+ новых поставщиков найдёте</span><span id="r3">+20</span></div>
+      <a href="#" style="display:block;text-align:center;margin-top:18px;background:var(--pink);color:#fff;padding:14px;border-radius:14px;font-family:'Unbounded';font-size:13px;font-weight:600;box-shadow:0 8px 28px rgba(255,0,103,.3);">получить подробный расчёт →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="section">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;" class="reveal">
+    <div>
+      <div class="section-eyebrow">КЕЙСЫ</div>
+      <h2 class="section-title">кейсы bidzaar</h2>
+    </div>
+    <a href="#" style="color:var(--text2);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:4px;">все кейсы →</a>
+  </div>
+  <div class="case-grid">
+    <div class="case reveal"><div class="case-img c1">АДК</div><div class="case-body"><div class="case-metric">×6</div><div class="case-text">«C bidzaar мы подаём КП в 6 раз быстрее»</div><div class="case-co">кейс АДК Трэйд</div></div></div>
+    <div class="case reveal delay-1"><div class="case-img c2">RIVAL</div><div class="case-body"><div class="case-metric">−34%</div><div class="case-text">Автоматизация дала 34% экономии</div><div class="case-co">кейс Rival Auto</div></div></div>
+    <div class="case reveal delay-2"><div class="case-img c3">FABERLIC</div><div class="case-body"><div class="case-metric">40%</div><div class="case-text">Нашли 40% новых поставщиков</div><div class="case-co">кейс Faberlic</div></div></div>
+    <div class="case reveal delay-3"><div class="case-img c4">РИГЛА</div><div class="case-body"><div class="case-metric">×2</div><div class="case-text">Ускорили закупки в 2 раза</div><div class="case-co">кейс Ригла</div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-card reveal">
+  <h2>готовы попробовать?</h2>
+  <p>регистрация — 5 минут. первые тендеры — бесплатно.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-w">зарегистрироваться</a>
+    <a href="#" class="btn-out">запросить демо</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-grid">
+    <div>
+      <div class="logo" style="font-size:22px;color:#fff;margin-bottom:14px;">bid<span>z</span>aar</div>
+      <div style="font-size:13px;color:#bbb;line-height:1.65;max-width:280px;">Электронная площадка коммерческих тендеров и закупок по России</div>
+      <div style="margin-top:20px;font-size:13px;color:#bbb;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="780b0d0808170a0c381a111c0219190a561b1715">[email&#160;protected]</a><br>+7 (495) 120-81-33</div>
+    </div>
+    <div class="f-col"><h4>Закупки</h4><a>заказчикам</a><a>поставщикам</a><a>все закупки</a></div>
+    <div class="f-col"><h4>Продажи</h4><a>покупателям</a><a>продавцам</a><a>все продажи</a></div>
+    <div class="f-col"><h4>Экосистема</h4><a>SRM</a><a>сертификация</a><a>агрегатор</a><a>кредитование</a><a>API</a></div>
+    <div class="f-col"><h4>О компании</h4><a>о нас</a><a>блог</a><a>мероприятия</a><a>кейсы</a><a>мерч</a></div>
+  </div>
+  <div class="f-bot">
+    <div>(С) 2019-2026 ООО «Бидзаар» (ИНН: 3906383220) · Москва</div>
+    <div>пользовательское соглашение · политика конфиденциальности</div>
+  </div>
+</footer>
+
+<div id="tweaks-mount"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "theme": "light"
+}/*EDITMODE-END*/;
+function BzTweaks() {
+  const [tweaks,setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(()=>{ document.body.classList.toggle('light', tweaks.theme==='light'); },[tweaks.theme]);
+  return (
+    <TweaksPanel>
+      <TweakSection title="Тема">
+        <TweakRadio id="theme" label="Цветовая схема"
+          options={[{label:'Тёмная',value:'dark'},{label:'Светлая',value:'light'}]}
+          value={tweaks.theme} onChange={v=>setTweak('theme',v)} />
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+ReactDOM.createRoot(document.getElementById('tweaks-mount')).render(<BzTweaks/>);
+</script>
+<script>
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const fmt = v => v>=1000? (v/1000).toFixed(1)+' млрд ₽' : Math.round(v)+' млн ₽';
+function up(){ const v=+vol.value, s=+sup.value; volD.textContent=v; supD.textContent=s; const t=v*0.18, r1v=v*0.072, r2v=v*0.018, r3v=Math.round(s*0.4);
+  total.textContent=fmt(t); r1.textContent=fmt(r1v); r2.textContent=fmt(r2v); r3.textContent='+'+r3v; }
+const [vol,sup,volD,supD,total,r1,r2,r3] = ['vol','sup','vol-d','sup-d','total','r1','r2','r3'].map(id=>document.getElementById(id));
+vol.addEventListener('input',up); sup.addEventListener('input',up); up();
+document.querySelectorAll('.tab-row button').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.tab-row button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); }));
+</script>
+
+<!-- ── BIDZAAR PAGE NAVIGATOR ── -->
+<style>
+#__bz-nav{position:fixed;bottom:28px;right:28px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:999999}
+#__bz-nav button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(16,16,24,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:rgba(255,255,255,.5);font-family:'Unbounded',-apple-system,sans-serif;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;box-shadow:0 4px 18px rgba(0,0,0,.45);outline:none;letter-spacing:.5px}
+#__bz-nav button:hover{background:rgba(255,255,255,.2);color:#fff;transform:scale(1.1);border-color:rgba(255,255,255,.28)}
+#__bz-nav button.--on{background:#ff0067;color:#fff;border-color:transparent;box-shadow:0 4px 18px rgba(255,0,103,.4)}
+#__bz-nav .--sep{width:20px;height:1px;background:rgba(255,255,255,.1);pointer-events:none}
+</style>
+<div id="__bz-nav">
+  <button id="__bz-th" title="Тема">🌙</button>
+  <div class="--sep"></div>
+  <button id="__bz-p1" onclick="location.href='bidzaar-redesign.html'" title="Redesign">1</button>
+  <button id="__bz-p2" onclick="location.href='bidzaar-split.html'" title="Split">2</button>
+  <button id="__bz-p3" onclick="location.href='bidzaar-bento.html'" title="Bento">3</button>
+</div>
+<script>
+(function(){
+  var thBtn=document.getElementById('__bz-th');
+  document.getElementById('__bz-p2').classList.add('--on');
+  var t=localStorage.getItem('bz-theme');
+  var light=t?t==='light':document.body.classList.contains('light');
+  function apply(v){document.body.classList.toggle('light',v==='light');thBtn.textContent=v==='light'?'☀️':'🌙';}
+  setTimeout(function(){apply(light?'light':'dark');},150);
+  thBtn.addEventListener('click',function(){
+    var n=document.body.classList.contains('light')?'dark':'light';
+    localStorage.setItem('bz-theme',n);apply(n);
+  });
+})();
+</script>
+</body>
+
+</html>
